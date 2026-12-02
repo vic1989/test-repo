@@ -8,11 +8,17 @@ final class Router
 {
     private array $routes = [];
 
+    /**
+     * Registers a route
+     */
     public function get(string $pattern, callable $handler): void
     {
         $this->routes[$pattern] = $handler;
     }
 
+    /**
+     * Runs the handler that matches the request path
+     */
     public function dispatch(string $uri): string
     {
         $path = rtrim((string) parse_url($uri, PHP_URL_PATH), '/') ?: '/';

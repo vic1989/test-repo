@@ -21,6 +21,9 @@ final class CategoryController
     ) {
     }
 
+    /**
+     * Category page with sorting and pagination
+     */
     public function show(int $id, array $query): string
     {
         $category = $this->categories->find($id) ?? throw new NotFoundException();
@@ -43,6 +46,9 @@ final class CategoryController
         ]);
     }
 
+    /**
+     * Returns a query parameter only if it is a string
+     */
     private function stringParam(array $query, string $name): string
     {
         $value = $query[$name] ?? '';

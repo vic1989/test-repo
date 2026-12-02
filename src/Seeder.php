@@ -16,6 +16,9 @@ final class Seeder
     ) {
     }
 
+    /**
+     * Clears the tables and fills them with demo data
+     */
     public function run(): void
     {
         $this->prepareUploadsDir();
@@ -29,6 +32,9 @@ final class Seeder
         $this->pdo->commit();
     }
 
+    /**
+     * Creates the images folder if needed
+     */
     private function prepareUploadsDir(): void
     {
         if (!is_dir($this->uploadsDir) && !mkdir($this->uploadsDir, 0775, true)) {
@@ -36,6 +42,9 @@ final class Seeder
         }
     }
 
+    /**
+     * Empties all tables
+     */
     private function truncate(): void
     {
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
@@ -47,6 +56,9 @@ final class Seeder
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
     }
 
+    /**
+     * Inserts categories and returns their ids
+     */
     private function seedCategories(): array
     {
         $statement = $this->pdo->prepare('INSERT INTO categories (name, description) VALUES (?, ?)');
@@ -60,6 +72,9 @@ final class Seeder
         return $ids;
     }
 
+    /**
+     * Inserts posts and links them to categories
+     */
     private function seedPosts(array $categoryIds): void
     {
         $insertPost = $this->pdo->prepare(
@@ -90,6 +105,9 @@ final class Seeder
         }
     }
 
+    /**
+     * Builds post text from random paragraphs
+     */
     private function randomContent(): string
     {
         $paragraphs = $this->data['paragraphs'];
@@ -98,6 +116,9 @@ final class Seeder
         return implode("\n\n", array_slice($paragraphs, 0, random_int(4, 6)));
     }
 
+    /**
+     * Generates an SVG cover and returns its file name
+     */
     private function createImage(int $number, string $color): string
     {
         $fileName = "post-$number.svg";

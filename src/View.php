@@ -18,6 +18,9 @@ final class View
         $this->smarty->setEscapeHtml(true);
     }
 
+    /**
+     * Renders a template with the given data
+     */
     public function render(string $template, array $data = []): string
     {
         $page = $this->smarty->createTemplate($template);

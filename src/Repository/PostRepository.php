@@ -13,8 +13,21 @@ final class PostRepository
     {
     }
 
+    /**
+     * Latest posts of every category, grouped by category id
+     *
+     * A window function numbers posts inside each category by publish date,
+     * so we get the top N for all categories in one query. A plain LIMIT
+     * applies to the whole result, and a query per category would be N+1.
+     */
     public function findLatestByCategory(int $limit): array
     {
+        /*
+         * Inner query: ROW_NUMBER() restarts for each category (PARTITION BY),
+         * newest post gets 1, id breaks ties on equal dates.
+         * Outer query: keeps the first N positions. The subquery is needed
+         * because a window function result cannot be filtered in the same WHERE.
+         */
         $statement = $this->pdo->prepare(
             'SELECT ranked.*
              FROM (
@@ -41,6 +54,9 @@ final class PostRepository
         return $grouped;
     }
 
+    /**
+     * Number of posts in a category
+     */
     public function countByCategory(int $categoryId): int
     {
         $statement = $this->pdo->prepare('SELECT COUNT(*) FROM category_post WHERE category_id = ?');
@@ -49,6 +65,9 @@ final class PostRepository
         return (int) $statement->fetchColumn();
     }
 
+    /**
+     * One page of posts in a category
+     */
     public function findByCategory(int $categoryId, PostSort $sort, int $limit, int $offset): array
     {
         $statement = $this->pdo->prepare(
@@ -67,6 +86,9 @@ final class PostRepository
         return $statement->fetchAll();
     }
 
+    /**
+     * Post by id
+     */
     public function find(int $id): ?array
     {
         $statement = $this->pdo->prepare(
@@ -77,11 +99,17 @@ final class PostRepository
         return $statement->fetch() ?: null;
     }
 
+    /**
+     * Adds one view to a post
+     */
     public function incrementViews(int $id): void
     {
         $this->pdo->prepare('UPDATE posts SET views = views + 1 WHERE id = ?')->execute([$id]);
     }
 
+    /**
+     * Posts sharing the most categories with the given one
+     */
     public function findSimilar(int $postId, int $limit): array
     {
         $statement = $this->pdo->prepare(

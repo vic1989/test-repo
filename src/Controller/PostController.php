@@ -20,6 +20,9 @@ final class PostController
     ) {
     }
 
+    /**
+     * Post page with view counter and similar posts
+     */
     public function show(int $id): string
     {
         $post = $this->posts->find($id) ?? throw new NotFoundException();

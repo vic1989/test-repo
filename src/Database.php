@@ -8,6 +8,9 @@ use PDO;
 
 final class Database
 {
+    /**
+     * Creates a PDO connection to MySQL
+     */
     public static function connect(array $config): PDO
     {
         $dsn = sprintf(

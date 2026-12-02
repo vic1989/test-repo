@@ -12,6 +12,9 @@ final class CategoryRepository
     {
     }
 
+    /**
+     * Categories that have at least one post
+     */
     public function findNotEmpty(): array
     {
         return $this->pdo->query(
@@ -22,6 +25,9 @@ final class CategoryRepository
         )->fetchAll();
     }
 
+    /**
+     * Category by id
+     */
     public function find(int $id): ?array
     {
         $statement = $this->pdo->prepare('SELECT id, name, description FROM categories WHERE id = ?');
@@ -30,6 +36,9 @@ final class CategoryRepository
         return $statement->fetch() ?: null;
     }
 
+    /**
+     * Categories of a post
+     */
     public function findByPost(int $postId): array
     {
         $statement = $this->pdo->prepare(

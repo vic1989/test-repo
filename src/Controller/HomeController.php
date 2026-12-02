@@ -19,6 +19,9 @@ final class HomeController
     ) {
     }
 
+    /**
+     * Home page: categories with their latest posts
+     */
     public function index(): string
     {
         return $this->view->render('home.tpl', [
