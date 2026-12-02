@@ -1,0 +1,124 @@
+%control {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background: $color-surface;
+
+    &:hover {
+        border-color: $color-accent;
+    }
+}
+
+.button {
+    @extend %control;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+
+    &__image img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    &__title {
+        margin: 0 0 8px;
+
+        a {
+            color: $color-text;
+
+            &:hover {
+                color: $color-accent;
+            }
+        }
+    }
+
+    &__text {
+        flex: 1;
+        margin: 0 0 12px;
+    }
+}
+
+.meta {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: $color-muted;
+}
+
+.lead {
+    font-size: 18px;
+    color: $color-muted;
+}
+
+.sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: $gap;
+
+    &__link {
+        @extend %control;
+
+        &--active {
+            color: $color-surface;
+            background: $color-accent;
+            border-color: $color-accent;
+        }
+    }
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 32px;
+
+    &__link {
+        @extend %control;
+
+        &--active {
+            color: $color-surface;
+            background: $color-accent;
+            border-color: $color-accent;
+        }
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 20px;
+
+    &__item {
+        @extend %control;
+        font-size: 14px;
+    }
+}
+
+.post {
+    max-width: 760px;
+    margin: 32px auto 0;
+
+    &__image {
+        width: 100%;
+        border-radius: $radius;
+    }
+}
