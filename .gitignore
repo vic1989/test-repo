@@ -1,0 +1,6 @@
+/vendor/
+/var/
+/public/assets/css/
+/public/uploads/
+/.idea/
+.env
